@@ -1,1 +1,96 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURIX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #26334a;
+}
+.logo{font-size:32px;font-weight:bold;color:#64d9ff}
+.sub{color:#9aa9bd;font-size:13px}
+main{max-width:650px;margin:auto;padding:25px 18px}
+.welcome{text-align:center;margin:55px 0 35px}
+.welcome h1{font-size:30px}
+.welcome p{color:#aab6c8}
+.chat{
+ background:#111b2d;
+ border:1px solid #263650;
+ border-radius:16px;
+ padding:16px;
+ min-height:190px;
+}
+#messages{min-height:130px;line-height:1.6}
+input{
+ width:100%;padding:15px;
+ border-radius:12px;border:1px solid #34445e;
+ background:#0b1424;color:white;
+ font-size:16px;margin-top:12px;
+}
+button{
+ padding:13px 18px;border:0;
+ border-radius:10px;background:#38bdf8;
+ color:#07111f;font-weight:bold;
+ margin-top:10px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+#status{color:#8da3bb;font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AURIX</div>
+ <div class="sub">YOUR PERSONAL AI ASSISTANT</div>
+</header>
+<main>
+ <section class="welcome">
+  <h1>Hello! I'm AURIX</h1>
+  <p>Your intelligent personal assistant.</p>
+  <p>How can I help you today?</p>
+ </section>
+ <section class="chat">
+  <div id="messages">AURIX: ආයුබෝවන්! මම AURIX. අපි කතා කරමු.</div>
+  <input id="question" placeholder="Message AURIX...">
+  <div class="actions">
+   <button onclick="sendMessage()">Send</button>
+   <button onclick="speak()">🎙 Voice</button>
+  </div>
+  <div id="status">AURIX Prototype – Demo Mode</div>
+ </section>
+</main>
+<script>
+function sendMessage(){
+ const input=document.getElementById("question");
+ const box=document.getElementById("messages");
+ if(!input.value.trim())return;
+ box.innerHTML+="<p><b>You:</b> "+input.value.replace(/[&<>"]/g,"")+"</p>";
+ box.innerHTML+="<p><b>AURIX:</b> මට ඔයාගේ පණිවිඩය ලැබුණා. සැබෑ AI සම්බන්ධතාවය ඊළඟ අදියරේදී එකතු කරමු.</p>";
+ input.value="";
+}
+function speak(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){document.getElementById("status").innerText="Voice recognition not supported in this browser.";return;}
+ const r=new Speech();
+ r.lang="si-LK";
+ r.onresult=e=>{
+ document.getElementById("question").value=e.results[0][0].transcript;
+ };
+ r.start();
+ document.getElementById("status").innerText="Listening...";
+}
+</script>
+</body>
+</html>
+
